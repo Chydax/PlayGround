@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07111d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='27' font-size='28' fill='%23a7e8d1'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E" />
+  <title>Starways — A Quiet Space Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Starways home"><span class="brand-mark">✳</span><span>STARWAYS</span></a>
+      <div class="chapter"><span class="chapter-kicker">SECTOR 04</span><span class="chapter-name">The Lumen Reach</span></div>
+      <div class="top-stats">
+        <div class="stat-chip"><span class="stat-icon">◈</span><span id="credits">24</span><small>CREDITS</small></div>
+        <div class="stat-chip"><span class="stat-icon glow">✧</span><span id="turn-label">YEAR 01</span><small>OF 12</small></div>
+        <button class="icon-button" id="sound-toggle" aria-label="Toggle sound" title="Sound effects">♫</button>
+      </div>
+    </header>
+
+    <section class="game-layout">
+      <aside class="side-panel">
+        <div class="panel-intro">
+          <div class="eyebrow"><span class="live-dot"></span> FRONTIER DISPATCH</div>
+          <h1>A small universe.<br><em>A lot to connect.</em></h1>
+          <p>Build a quiet network between worlds. Deliver what they need before the next cycle.</p>
+        </div>
+        <section class="objective-card">
+          <div class="card-head"><span>YOUR MANDATE</span><span class="mandate-icon">⌁</span></div>
+          <div class="goal-row"><div class="goal-icon">◎</div><div><strong>Keep the light alive</strong><small>Deliver <b id="goal-current">0</b> / <b id="goal-total">8</b> supplies</small></div></div>
+          <div class="progress-track"><i id="goal-progress"></i></div>
+          <div class="goal-foot"><span>REWARD</span><b>+12 ◈</b></div>
+        </section>
+        <section class="network-section">
+          <div class="section-heading"><span>NETWORK</span><span class="tiny-count" id="lane-count">00 LINKS</span></div>
+          <div id="lane-list" class="lane-list"></div>
+          <div class="empty-network" id="empty-network"><span>⌁</span><p>No routes yet.<br>Connect two worlds to begin.</p></div>
+        </section>
+        <div class="howto"><span class="howto-mark">i</span><p><strong>How to play</strong><br>Drag from one planet to another to open a trade lane. Each year, ships carry supplies along your routes.</p></div>
+        <div class="side-bottom"><span class="weather-mark">☼</span><span>DEEP SPACE IS QUIET TODAY</span><span class="side-version">v.04</span></div>
+      </aside>
+
+      <section class="universe" aria-label="Star map game">
+        <div class="map-toolbar"><div class="map-title"><span class="tiny-cross">✳</span><div><b>THE LUMEN REACH</b><small>KNOWN SPACE · 6 WORLDS</small></div></div><div class="map-actions"><span class="zoom-label">SECTOR MAP</span><button class="icon-button map-reset" id="reset-view" title="Reset map view">⌖</button></div></div>
+        <div class="canvas-wrap"><canvas id="space-map" aria-label="Planets and trade lanes. Drag between planets to create a route."></canvas>
+          <div class="map-hint" id="map-hint"><span class="hint-key">DRAG</span> a world to its neighbor to connect</div>
+          <div class="toast" id="toast" role="status"></div>
+          <div class="planet-card" id="planet-card" hidden></div>
+          <div class="map-legend"><span><i class="legend-dot home"></i>HABITABLE</span><span><i class="legend-dot need"></i>NEEDS SUPPLY</span><span><i class="legend-line"></i>ACTIVE LANE</span></div>
+        </div>
+        <footer class="map-footer"><div class="signal"><span class="signal-bars"><i></i><i></i><i></i><i></i></span><span>LONG-RANGE SIGNAL <b>STABLE</b></span></div><div class="footer-note">A living map, one year at a time <span>✦</span></div><button class="next-year" id="next-year"><span>ADVANCE YEAR</span><span class="year-arrow">→</span></button></footer>
+      </section>
+    </section>
+  </main>
+  <div class="modal-backdrop" id="end-modal" hidden><div class="end-card"><div class="end-symbol" id="end-symbol">✳</div><div class="eyebrow" id="end-eyebrow">SECTOR REPORT</div><h2 id="end-title">The Reach is connected.</h2><p id="end-copy"></p><div class="final-score" id="final-score"></div><button class="primary-button" id="play-again">BEGIN ANOTHER SECTOR <span>→</span></button></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
